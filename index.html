@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Pembelajaran Interaktif: Sejarah Lahirnya Pancasila</title>
+  <style>
+    :root {
+      --merah: #b91c1c;
+      --merah-gelap: #7f1d1d;
+      --emas: #d97706;
+      --bg: #f8fafc;
+      --kartu: #ffffff;
+      --teks: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --sukses: #15803d;
+      --salah: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--teks);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--merah-gelap), var(--merah));
+      color: #fff;
+      padding: 1.5rem 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.35rem, 4vw, 2rem);
+    }
+
+    header p {
+      margin: 0 auto;
+      max-width: 720px;
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    .card {
+      background: var(--kartu);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      color: var(--merah-gelap);
+      border-bottom: 2px solid #fee2e2;
+      padding-bottom: 0.45rem;
+    }
+
+    .timeline-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tab-btn {
+      flex: 1 1 160px;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: var(--teks);
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--merah);
+      color: #fff;
+      border-color: var(--merah);
+    }
+
+    .materi-box {
+      background: #fffbeb;
+      border-left: 4px solid var(--emas);
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    .quiz-item {
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .opsi-list {
+      display: grid;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+    }
+
+    .opsi-btn {
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--teks);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .opsi-btn:hover {
+      border-color: var(--merah);
+      background: #fff5f5;
+    }
+
+    .opsi-btn.benar {
+      background: #dcfce7;
+      border-color: var(--sukses);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .opsi-btn.salah {
+      background: #fee2e2;
+      border-color: var(--salah);
+      color: #7f1d1d;
+    }
+
+    .feedback {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid.dua-kolom {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .btn-utama, .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.75rem 1.1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn-utama {
+      background: var(--merah);
+      color: #fff;
+    }
+
+    .btn-utama:hover {
+      background: var(--merah-gelap);
+    }
+
+    .btn-link {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .aksi-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .status-msg {
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sejarah Lahirnya Pancasila</h1>
+    <p>Pendidikan Pancasila Kelas 7 • Capaian Pembelajaran: Memahami sejarah kelahiran Pancasila</p>
+  </header>
+
+  <main class="container">
+    <!-- Bagian 1: Eksplorasi Kronologi -->
+    <section class="card">
+      <h2>1. Kronologi Penting Kelahiran Pancasila</h2>
+      <div class="timeline-tabs" role="tablist">
+        <button class="tab-btn active" onclick="pilihMateri('bpupki1', this)">Sidang BPUPKI I (29 Mei–1 Juni 1945)</button>
+        <button class="tab-btn" onclick="pilihMateri('sembilan', this)">Panitia Sembilan (22 Juni 1945)</button>
+        <button class="tab-btn" onclick="pilihMateri('bpupki2', this)">Sidang BPUPKI II (10–17 Juli 1945)</button>
+        <button class="tab-btn" onclick="pilihMateri('penetapan', this)">Penetapan (18 Agustus 1945)</button>
+      </div>
+      <div id="kotak-materi" class="materi-box"></div>
+    </section>
+
+    <!-- Bagian 2: Kuis Interaktif -->
+    <section class="card">
+      <h2>2. Kuis Pemahaman Cepat</h2>
+      <div id="wadah-kuis"></div>
+      <p id="ringkasan-skor" class="status-msg">Jawab semua pertanyaan untuk melihat skor akhir.</p>
+    </section>
+
+    <!-- Bagian 3: Kirim Hasil ke Google Spreadsheet & Akses Google Dokumen -->
+    <section class="card">
+      <h2>3. Refleksi Siswa &amp; Tautan Google Workspace</h2>
+      <p>Isi refleksi singkat di bawah ini untuk dikirim ke rekap nilai/refleksi Google Spreadsheet, atau buka lembar kerja pada Google Dokumen.</p>
+
+      <form id="form-refleksi" class="form-grid">
+        <div class="form-grid dua-kolom">
+          <div>
+            <label for="nama">Nama Lengkap Siswa</label>
+            <input id="nama" name="nama" type="text" required placeholder="Contoh: Aisyah Putri" />
+          </div>
+          <div>
+            <label for="kelas">Kelas</label>
+            <input id="kelas" name="kelas" type="text" required placeholder="Contoh: 7A" />
+          </div>
+        </div>
+
+        <div>
+          <label for="refleksi">Nilai keteladanan apa dari para perumus Pancasila yang ingin kamu terapkan di sekolah?</label>
+          <textarea id="refleksi" name="refleksi" rows="3" required placeholder="Tulis jawabanmu dengan bahasa sendiri..."></textarea>
+        </div>
+
+        <div class="aksi-bar">
+          <button type="submit" class="btn-utama">Kirim ke Google Spreadsheet</button>
+          <a id="link-google-doc" href="#" target="_blank" rel="noopener noreferrer" class="btn-link">
+            Buka Materi / LKPD di Google Dokumen
+          </a>
+        </div>
+      </form>
+      <div id="status-kirim" class="status-msg"></div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI GURU:
+    // 1. Ganti GOOGLE_DOC_URL dengan URL Google Dokumen materi/LKPD kelas 7.
+    // 2. Ganti GOOGLE_SHEETS_WEBAPP_URL dengan URL Web App Google Apps Script
+    //    yang menerima POST JSON dan menyimpannya ke baris Google Spreadsheet.
+    // =========================================================================
+    const GOOGLE_DOC_URL = "[https://docs.google.com/document/d/GANTI_ID_DOKUMEN/edit](https://docs.google.com/document/d/GANTI_ID_DOKUMEN/edit)";
+    const GOOGLE_SHEETS_WEBAPP_URL = "[https://script.google.com/macros/s/GANTI_ID_WEBAPP/exec](https://script.google.com/macros/s/GANTI_ID_WEBAPP/exec)";
+
+    document.getElementById("link-google-doc").href = GOOGLE_DOC_URL;
+
+    const dataMateri = {
+      bpupki1: {
+        judul: "Sidang BPUPKI Pertama (29 Mei – 1 Juni 1945)",
+        isi: "Membahas dasar negara Indonesia merdeka. Tiga tokoh menyampaikan gagasan penting: Mohammad Yamin (29 Mei 1945), Soepomo (31 Mei 1945), dan Ir. Soekarno (1 Juni 1945) yang memperkenalkan istilah 'Pancasila' serta gagasan pemerasan menjadi Trisila dan Ekasila."
+      },
+      sembilan: {
+        judul: "Panitia Sembilan & Piagam Jakarta (22 Juni 1945)",
+        isi: "Merumuskan rancangan pembukaan hukum dasar yang dikenal sebagai Jakarta Charter (Piagam Jakarta). Semangat musyawarah mufakat tampak kuat saat para tokoh menyepakati rumusan demi persatuan bangsa."
+      },
+      bpupki2: {
+        judul: "Sidang BPUPKI Kedua (10 – 17 Juli 1945)",
+        isi: "Membahas rancangan Undang-Undang Dasar, bentuk negara, wilayah negara, kewarganegaraan, dan keuangan sebagai persiapan kemerdekaan."
+      },
+      penetapan: {
+        judul: "Penetapan Pancasila oleh PPKI (18 Agustus 1945)",
+        isi: "Sehari setelah proklamasi, PPKI mengesahkan UUD 1945 yang di dalam Pembukaannya memuat rumusan final lima sila Pancasila sebagai dasar negara Indonesia."
+      }
+    };
+
+    function pilihMateri(kunci, tombol) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      tombol.classList.add("active");
+      const item = dataMateri[kunci];
+      document.getElementById("kotak-materi").innerHTML = `
+        <strong>${item.judul}</strong>
+        <p style="margin: 0.4rem 0 0;">${item.isi}</p>
+      `;
+    }
+
+    // Tampilkan tab pertama saat halaman dimuat
+    pilihMateri("bpupki1", document.querySelector(".tab-btn"));
+
+    const soalKuis = [
+      {
+        tanya: "Kapan istilah 'Pancasila' diperkenalkan dalam sidang BPUPKI pertama?",
+        opsi: ["29 Mei 1945", "1 Juni 1945", "22 Juni 1945", "17 Agustus 1945"],
+        jawaban: 1,
+        bahasan: "Ir. Soekarno menyampaikan pidato pada 1 Juni 1945 dan menamai lima asas dasar negara sebagai Pancasila."
+      },
+      {
+        tanya: "Dokumen hasil kesepakatan Panitia Sembilan pada 22 Juni 1945 dikenal sebagai...",
+        opsi: ["Proklamasi Kemerdekaan", "Piagam Jakarta", "Sumpah Pemuda", "Dekrit Presiden"],
+        jawaban: 1,
+        bahasan: "Panitia Sembilan menghasilkan rumusan yang dikenal sebagai Piagam Jakarta (Jakarta Charter)."
+      },
+      {
+        tanya: "Lembaga yang mengesahkan Pancasila sebagai dasar negara pada 18 Agustus 1945 adalah...",
+        opsi: ["BPUPKI", "PPKI", "Panitia Sembilan", "KNIP"],
+        jawaban: 1,
+        bahasan: "PPKI menetapkan Pembukaan UUD 1945 yang memuat rumusan dasar negara pada 18 Agustus 1945."
+      }
+    ];
+
+    let jawabanTerpilih = {};
+
+    function renderKuis() {
+      const wadah = document.getElementById("wadah-kuis");
+      wadah.innerHTML = soalKuis.map((q, idxSoal) => `
+        <div class="quiz-item">
+          <div><strong>${idxSoal + 1}. ${q.tanya}</strong></div>
+          <div class="opsi-list">
+            ${q.opsi.map((teksOpsi, idxOpsi) => {
+              let kelasTambahan = "";
+              if (jawabanTerpilih[idxSoal] !== undefined) {
+                if (idxOpsi === q.jawaban) kelasTambahan = "benar";
+                else if (idxOpsi === jawabanTerpilih[idxSoal]) kelasTambahan = "salah";
+              }
+              return `<button type="button" class="opsi-btn ${kelasTambahan}" onclick="jawabSoal(${idxSoal}, ${idxOpsi})">${teksOpsi}</button>`;
+            }).join("")}
+          </div>
+          <div id="bahasan-${idxSoal}" class="feedback">
+            ${jawabanTerpilih[idxSoal] !== undefined ? q.bahasan : ""}
+          </div>
+        </div>
+      `).join("");
+
+      const jumlahBenar = Object.entries(jawabanTerpilih).filter(
+        ([idx, pil]) => Number(pil) === soalKuis[Number(idx)].jawaban
+      ).length;
+      const totalDijawab = Object.keys(jawabanTerpilih).length;
+
+      document.getElementById("ringkasan-skor").textContent =
+        `Skor saat ini: ${jumlahBenar} / ${soalKuis.length} benar (${totalDijawab} soal sudah dijawab).`;
+    }
+
+    function jawabSoal(idxSoal, idxOpsi) {
+      jawabanTerpilih[idxSoal] = idxOpsi;
+      renderKuis();
+    }
+
+    renderKuis();
+
+    document.getElementById("form-refleksi").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("status-kirim");
+
+      const jumlahBenar = Object.entries(jawabanTerpilih).filter(
+        ([idx, pil]) => Number(pil) === soalKuis[Number(idx)].jawaban
+      ).length;
+
+      const payload = {
+        waktu: new Date().toISOString(),
+        nama: document.getElementById("nama").value.trim(),
+        kelas: document.getElementById("kelas").value.trim(),
+        skor_kuis: `${jumlahBenar}/${soalKuis.length}`,
+        refleksi: document.getElementById("refleksi").value.trim()
+      };
+
+      if (GOOGLE_SHEETS_WEBAPP_URL.includes("GANTI_ID_WEBAPP")) {
+        statusEl.textContent =
+          "Catatan: Ganti dulu GOOGLE_SHEETS_WEBAPP_URL pada kode dengan URL Web App Google Apps Script Anda agar data otomatis masuk ke Google Spreadsheet.";
+        return;
+      }
+
+      statusEl.textContent = "Mengirim data ke Google Spreadsheet...";
+      try {
+        await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        statusEl.textContent = "Terkirim! Jawaban dan skor kuis telah dikirim ke Google Spreadsheet.";
+        e.target.reset();
+        jawabanTerpilih = {};
+        renderKuis();
+      } catch (err) {
+        statusEl.textContent = "Gagal mengirim data. Periksa koneksi internet atau URL Web App.";
+      }
+    });
+  </script>
+</body>
+</html>
